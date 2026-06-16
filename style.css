@@ -1,210 +1,329 @@
-body{
-    padding: 0;
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+body {
     margin: 0;
+    padding: 0;
     font-family: Arial, Helvetica, sans-serif;
     background-color: #8fd699e0;
     color: #2a5531;
-    
+    overflow-x: hidden;
 }
 
-.cabecalho{
-    color: rgb(255, 255, 255);
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
     background-color: #2a5531;
+    color: white;
     text-align: center;
     padding: 30px;
 }
 
-.cabecalho h3{
+.cabecalho h3 {
     color: rgba(125, 255, 131, 0.637);
 }
 
-p .alinha{
-    text-align: right;
+.cabecalho-ajuste {
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
-.jihoon{
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-ajuste {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* =========================
+   TEXTO
+========================= */
+
+.alinha {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* =========================
+   TÍTULO PRINCIPAL
+========================= */
+
+.titulo-principal {
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   IMAGEM PRINCIPAL
+========================= */
+
+.jihoon {
     width: 300px;
-    height: 300px;
+    max-width: 100%;
+    height: auto;
     border-radius: 40px;
-    align-items: right;
 }
 
-.card-title-perigo{
-    color: red;
-    font-weight: bold;
-}
-
-.card-title-desastre{
-     color: red;
-    font-weight: bold;
-}
-
-.card-title-prevenir{
-     color: green;
-    font-weight: bold;
-}
-
-.botao{
-    color: #2a5531;
-}
+/* =========================
+   SEÇÃO CENTRAL
+========================= */
 
 .ambiente {
-  margin-top: 80px;
-  text-align: center;
+    margin-top: 80px;
+    text-align: center;
 }
 
 .imagem-centralizada {
-  display: block;
-  margin: 0 auto;
-  max-width: 100%; /* Responsivo */
-  height: 400px;
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
 }
 
-.card-body {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 20px;
+.ambiente-card {
+    gap: 50px;
 }
 
-.what-1{
+.what-1 {
     font-weight: bold;
 }
 
-.card{
-     transition: transform 0.3s ease, box-shadow 0.3s ease;
+.card-body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
- /* Efeito nos cards ao passar o mouse */
-        .card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+/* =========================
+   CARDS
+========================= */
 
-        .card:hover {
-            transform: scale(1.05);
-            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Quebra de página na impressão */
-@media print {
-  section, .container-section, .ambiente, .card {
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
+.cards-container {
+    margin-top: 40px;
 }
 
-/* Separação visual clara entre seções */
-section,
-.container-section,
-.ambiente {
-  padding-top: 60px;
-  padding-bottom: 60px;
-  border-bottom: 2px solid #d9d9d9;
-  margin-bottom: 40px;
+.card-full {
+    width: 100%;
 }
 
-/* Garante que os cards não quebrem feio */
 .card {
-  break-inside: avoid;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
-/* Espaço abaixo do rodapé */
-footer {
-  margin-top: auto;
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
+
+.card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+.card h2 {
+    color: #2a5531;
+    font-weight: bold;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.botao {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2a5531;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #3b7545;
+    color: white;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.rodape {
+    background-color: #2a5531;
+    color: white;
+    margin-top: 30px;
+}
+
+/* =========================
+   ANIMAÇÕES DE ENTRADA
+========================= */
 
 .efeito-fade {
     opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.8s ease-out;
-  }
+    transform: translateY(30px);
+    transition: 0.8s;
+}
 
-  .efeito-fade.visivel {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .efeito-zoom {
+.efeito-zoom {
     opacity: 0;
     transform: scale(0.8);
-    transition: all 0.8s ease-out;
-  }
+    transition: 0.8s;
+}
 
-  .efeito-zoom.visivel {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .efeito-slide {
+.efeito-slide {
     opacity: 0;
     transform: translateX(-50px);
-    transition: all 0.8s ease-out;
-  }
+    transition: 0.8s;
+}
 
-  .efeito-slide.visivel {
+.visivel {
     opacity: 1;
-    transform: translateX(0);
-  }
+    transform: translate(0, 0) scale(1);
+}
 
-  .efeito-botao:hover {
-    box-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
-    transition: box-shadow 0.3s ease;
-  }
+/* =========================
+   HOVER NAS IMAGENS
+========================= */
 
-  .linha-canto {
-  position: fixed;
-  width: 2px;
-  height: 100px;
-  background: linear-gradient(to bottom, #fff, transparent);
-  animation: deslizar 2s linear infinite;
-  opacity: 0.6;
-  z-index: 9999;
+.hover-zoom {
+    transition: transform 0.4s ease;
+}
+
+.hover-zoom:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   BOTÃO ANIMADO
+========================= */
+
+.efeito-botao {
+    transition: transform 0.3s ease;
+}
+
+.efeito-botao:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================
+   ESTRELAS
+========================= */
+
+.estrela {
+    position: fixed;
+    top: -50px;
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(45deg, white, yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    z-index: 9999;
+    pointer-events: none;
+    animation: quedaEstrela 1.5s linear forwards;
+}
+
+@keyframes quedaEstrela {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(600px, 800px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   ÁRVORES ANIMADAS
+========================= */
+
+.tree {
+    position: fixed;
+    bottom: -150px;
+    z-index: 999;
+    pointer-events: none;
+    animation: subirArvore 5s linear forwards;
+}
+
+@keyframes subirArvore {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   LINHAS DOS CANTOS
+========================= */
+
+.linha-canto {
+    position: fixed;
+    width: 4px;
+    height: 100px;
+    background-color: #2a5531;
+    z-index: 1000;
 }
 
 .linha-canto.horizontal {
-  width: 100px;
-  height: 2px;
-  background: linear-gradient(to right, #fff, transparent);
+    width: 100px;
+    height: 4px;
 }
 
-@keyframes deslizar {
-  0% {
-    transform: translateY(0);
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(20px);
-    opacity: 0;
-  }
+.btn-saiba {
+    background: #2a5531;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
 }
 
-.tree {
-  position: fixed;
-  bottom: 0;
-  animation: subirDesaparecer 5s linear forwards;
-  pointer-events: none;
-  z-index: 9998;
+.btn-saiba:hover {
+    background: #3d7547;
 }
 
-@keyframes subirDesaparecer {
-  0% {
-    opacity: 0;
-    transform: translateY(50px) scale(0.8);
-  }
-  20% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  80% {
-    opacity: 1;
-    transform: translateY(-10px) scale(1.05);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-50px) scale(0.8);
-  }
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
 }
 
+.modal-content {
+    background: white;
+    margin: 8% auto;
+    padding: 25px;
+    width: 80%;
+    max-width: 650px;
+    border-radius: 15px;
+    position: relative;
+}
 
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 30px;
+    cursor: pointer;
+}
